@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent_boiler_plate"
+version = "0.1.0"
+description = "BoilerPlate Code to build a full-blown agent"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "openai>=1.0.0",
+    "anthropic",
+    "requests",
+    "qdrant-client",
+    "psycopg2-binary",
+    "pydantic",
+    "asyncio",
+    "python-dotenv",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[project.scripts]
+agent = "agent_boiler_plate.cli:main"
